@@ -1,114 +1,289 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
+
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
+
+  <meta name="description"
+        content="My personal portfolio featuring web development,
+        IT projects, career goals, and JavaScript practice.">
 
   <title>Home | Personal Portfolio</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect"
         href="https://fonts.googleapis.com">
+
   <link rel="preconnect"
         href="https://fonts.gstatic.com"
         crossorigin>
+
   <link
     href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
     rel="stylesheet">
 
+  <!-- External CSS -->
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
+
+  <!-- Accessible Skip Link -->
+  <a href="#main-content" class="skip-link">
+    Skip to main content
+  </a>
+
+  <!-- Header and Navigation -->
   <header>
     <nav aria-label="Main navigation">
-      <div class="logo">My Portfolio</div>
+
+      <div class="logo">
+        My Portfolio
+      </div>
+
       <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects.html">Projects</a></li>
-        <li><a href="about.html">About & Contact</a></li>
+        <li>
+          <a href="index.html" aria-current="page">
+            Home
+          </a>
+        </li>
+
+        <li>
+          <a href="projects.html">
+            Projects
+          </a>
+        </li>
+
+        <li>
+          <a href="about.html">
+            About & Contact
+          </a>
+        </li>
       </ul>
+
     </nav>
   </header>
 
+  <!-- Main Content -->
   <main id="main-content">
+
+    <!-- Welcome Section -->
     <section class="hero">
+
       <h1>Welcome to My Portfolio</h1>
+
       <p>
         Hi, I'm David. I'm a college student
         learning more about IT, web development,
         and technology.
       </p>
+
       <a href="projects.html" class="button">
         View My Projects
       </a>
+
     </section>
 
+    <!-- About My Journey -->
     <section class="container">
+
       <h2>About My Journey</h2>
+
       <p>
         I'm currently working toward my degree
         while improving my knowledge of computers,
         networking, and web development.
-        I enjoy learning new things and improving
-        my technical skills.
+        I enjoy learning new things and finding
+        ways to improve my technical skills.
       </p>
+
     </section>
 
+    <!-- Responsive Project Grid -->
     <section class="container">
+
       <h2>What I'm Working On</h2>
+
       <p>
         Here are some of the areas I'm focusing
-        on while learning about technology.
+        on as I continue learning more
+        about technology.
       </p>
 
       <div class="project-grid">
+
+        <!-- Card 1 -->
         <article class="card">
+
           <h3>Web Development</h3>
+
           <p>
             I'm learning HTML, CSS, and JavaScript
             to build websites and understand
             how they work.
           </p>
+
         </article>
 
+        <!-- Card 2 -->
         <article class="card">
+
           <h3>Information Technology</h3>
+
           <p>
-            I'm improving my knowledge of computers,
-            networking, and different IT systems.
+            I'm improving my knowledge of
+            computers, networking, and
+            different IT systems.
           </p>
+
         </article>
 
+        <!-- Card 3 -->
         <article class="card">
+
           <h3>My Future Goals</h3>
+
           <p>
             My goal is to finish my degree,
-            continue growing my skills, and find
-            opportunities in the technology field.
+            continue growing my skills,
+            and find better opportunities
+            in the technology field.
           </p>
+
         </article>
+
       </div>
+
     </section>
 
+    <!-- Career Goals -->
     <section class="container" id="about-me">
+
       <h2>My Career Goals</h2>
+
       <p>
         I'm interested in pursuing a career
         in IT and network administration.
-        I want to continue learning and gaining
-        experience for future opportunities.
+        I want to continue learning and
+        gain experience that will help
+        prepare me for future opportunities.
       </p>
+
       <a href="about.html" class="button">
         Learn More About Me
       </a>
+
     </section>
+
+    <!-- =====================================
+         JAVASCRIPT INTERACTIVITY SECTION
+    ====================================== -->
+
+    <section class="container" id="interactive-section">
+
+      <h2>My Interactive Portfolio</h2>
+
+      <p>
+        I added these features to practice JavaScript
+        and make my website more interactive.
+      </p>
+
+      <!-- Feature 1: Button Changes Content -->
+      <div class="card interactive-card">
+
+        <h3>My Learning Journey</h3>
+
+        <p id="learning-message" aria-live="polite">
+          Click the button to learn more about my goals.
+        </p>
+
+        <button type="button"
+                id="message-button"
+                class="button">
+          Show My Goal
+        </button>
+
+      </div>
+
+      <!-- Feature 2: Live Style Change -->
+      <div class="card interactive-card">
+
+        <h3>Customize a Preview</h3>
+
+        <label for="color-input">
+          Enter a color
+          (example: blue or #17324d):
+        </label>
+
+        <input
+          type="text"
+          id="color-input"
+          placeholder="Try teal, blue, or purple"
+          aria-describedby="color-help">
+
+        <p id="color-help">
+          The preview changes color as you type
+          a valid CSS color.
+        </p>
+
+        <div id="color-preview">
+          My Portfolio Preview
+        </div>
+
+      </div>
+
+      <!-- Feature 3: Dynamic List -->
+      <div class="card interactive-card">
+
+        <h3>My IT Goals</h3>
+
+        <label for="goal-input">
+          Add a new learning goal:
+        </label>
+
+        <input
+          type="text"
+          id="goal-input"
+          placeholder="Example: Learn JavaScript">
+
+        <button type="button"
+                id="add-goal-button"
+                class="button">
+          Add Goal
+        </button>
+
+        <p id="goal-status"
+           role="status"
+           aria-live="polite"></p>
+
+        <ul id="goal-list">
+          <li>
+            Improve my web development skills
+          </li>
+
+          <li>
+            Learn more about computer networking
+          </li>
+        </ul>
+
+      </div>
+
+    </section>
+
   </main>
 
+  <!-- Footer -->
   <footer>
     <p>Personal Portfolio | 2026</p>
   </footer>
+
+  <!-- External JavaScript File -->
+  <script src="script.js" defer></script>
+
 </body>
 </html>
