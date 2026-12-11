@@ -1,50 +1,43 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
-
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
 
   <meta name="description"
-        content="My personal portfolio featuring web development,
-        IT projects, career goals, and JavaScript practice.">
+        content="My personal portfolio featuring IT,
+        web development, projects, and career goals.">
 
   <title>Home | Personal Portfolio</title>
 
   <!-- Google Fonts -->
   <link rel="preconnect"
         href="https://fonts.googleapis.com">
-
   <link rel="preconnect"
         href="https://fonts.gstatic.com"
         crossorigin>
-
   <link
     href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
     rel="stylesheet">
 
-  <!-- External CSS -->
+  <!-- CSS and JavaScript -->
   <link rel="stylesheet" href="style.css">
-
+  <script src="script.js" defer></script>
 </head>
 
 <body>
 
-  <!-- Accessible Skip Link -->
+  <!-- Accessibility Skip Link -->
   <a href="#main-content" class="skip-link">
     Skip to main content
   </a>
 
-  <!-- Header and Navigation -->
+  <!-- Header -->
   <header>
     <nav aria-label="Main navigation">
-
-      <div class="logo">
-        My Portfolio
-      </div>
+      <div class="logo">My Portfolio</div>
 
       <ul>
         <li>
@@ -52,20 +45,13 @@
             Home
           </a>
         </li>
-
         <li>
-          <a href="projects.html">
-            Projects
-          </a>
+          <a href="projects.html">Projects</a>
         </li>
-
         <li>
-          <a href="about.html">
-            About & Contact
-          </a>
+          <a href="about.html">About & Contact</a>
         </li>
       </ul>
-
     </nav>
   </header>
 
@@ -74,7 +60,6 @@
 
     <!-- Welcome Section -->
     <section class="hero">
-
       <h1>Welcome to My Portfolio</h1>
 
       <p>
@@ -86,12 +71,10 @@
       <a href="projects.html" class="button">
         View My Projects
       </a>
-
     </section>
 
     <!-- About My Journey -->
     <section class="container">
-
       <h2>About My Journey</h2>
 
       <p>
@@ -101,12 +84,10 @@
         I enjoy learning new things and finding
         ways to improve my technical skills.
       </p>
-
     </section>
 
     <!-- Responsive Project Grid -->
     <section class="container">
-
       <h2>What I'm Working On</h2>
 
       <p>
@@ -117,89 +98,71 @@
 
       <div class="project-grid">
 
-        <!-- Card 1 -->
         <article class="card">
-
           <h3>Web Development</h3>
-
           <p>
             I'm learning HTML, CSS, and JavaScript
             to build websites and understand
             how they work.
           </p>
-
         </article>
 
-        <!-- Card 2 -->
         <article class="card">
-
           <h3>Information Technology</h3>
-
           <p>
             I'm improving my knowledge of
             computers, networking, and
             different IT systems.
           </p>
-
         </article>
 
-        <!-- Card 3 -->
         <article class="card">
-
           <h3>My Future Goals</h3>
-
           <p>
             My goal is to finish my degree,
             continue growing my skills,
             and find better opportunities
             in the technology field.
           </p>
-
         </article>
 
       </div>
-
     </section>
 
     <!-- Career Goals -->
     <section class="container" id="about-me">
-
       <h2>My Career Goals</h2>
 
       <p>
         I'm interested in pursuing a career
         in IT and network administration.
         I want to continue learning and
-        gain experience that will help
-        prepare me for future opportunities.
+        gain experience for future opportunities.
       </p>
 
       <a href="about.html" class="button">
         Learn More About Me
       </a>
-
     </section>
 
-    <!-- =====================================
-         JAVASCRIPT INTERACTIVITY SECTION
-    ====================================== -->
-
+    <!-- JavaScript Interactive Section -->
     <section class="container" id="interactive-section">
 
       <h2>My Interactive Portfolio</h2>
 
       <p>
-        I added these features to practice JavaScript
-        and make my website more interactive.
+        I added these features to practice
+        JavaScript and make my website
+        more interactive.
       </p>
 
       <!-- Feature 1: Button Changes Content -->
       <div class="card interactive-card">
-
         <h3>My Learning Journey</h3>
 
         <p id="learning-message" aria-live="polite">
-          Click the button to learn more about my goals.
+          Click the button to learn more
+          about my goals.
         </p>
 
         <button type="button"
@@ -207,17 +170,14 @@
                 class="button">
           Show My Goal
         </button>
-
       </div>
 
       <!-- Feature 2: Live Style Change -->
       <div class="card interactive-card">
-
         <h3>Customize a Preview</h3>
 
         <label for="color-input">
-          Enter a color
-          (example: blue or #17324d):
+          Enter a color (example: blue or #17324d):
         </label>
 
         <input
@@ -234,12 +194,10 @@
         <div id="color-preview">
           My Portfolio Preview
         </div>
-
       </div>
 
-      <!-- Feature 3: Dynamic List -->
+      <!-- Feature 3: Dynamic Goal List -->
       <div class="card interactive-card">
-
         <h3>My IT Goals</h3>
 
         <label for="goal-input">
@@ -262,28 +220,18 @@
            aria-live="polite"></p>
 
         <ul id="goal-list">
-          <li>
-            Improve my web development skills
-          </li>
-
-          <li>
-            Learn more about computer networking
-          </li>
+          <li>Improve my web development skills</li>
+          <li>Learn more about computer networking</li>
         </ul>
-
       </div>
 
     </section>
-
   </main>
 
   <!-- Footer -->
   <footer>
     <p>Personal Portfolio | 2026</p>
   </footer>
-
-  <!-- External JavaScript File -->
-  <script src="script.js" defer></script>
 
 </body>
 </html>

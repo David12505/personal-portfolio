@@ -5,18 +5,50 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+        content="My background, goals, and contact form.">
 
   <title>About & Contact | Personal Portfolio</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect"
         href="https://fonts.googleapis.com">
   <link rel="preconnect"
-        href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
-        rel="stylesheet">
+        href="https://fonts.gstatic.com"
+        crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@400;600;700&display=swap"
+    rel="stylesheet">
 
   <link rel="stylesheet" href="style.css">
+  <script src="script.js?v=validation2" defer></script>
+
+  <style>
+    /* Form validation styling */
+    #contact-form .error-message {
+      color: #b42318;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 6px 0 12px;
+    }
+
+    #contact-form .error-message[hidden] {
+      display: none !important;
+    }
+
+    #contact-form [aria-invalid="true"] {
+      border: 2px solid #b42318;
+      outline-color: #b42318;
+    }
+
+    #form-status {
+      margin-top: 14px;
+      font-weight: 600;
+    }
+
+    #github-result {
+      margin-top: 16px;
+    }
+  </style>
 </head>
 
 <body>
@@ -59,7 +91,8 @@
       </p>
     </section>
 
-    <section id="contact" aria-labelledby="contact-title">
+    <section id="contact"
+             aria-labelledby="contact-title">
       <h2 id="contact-title">Contact Me</h2>
 
       <p>
@@ -89,9 +122,12 @@
               name="fullName"
               autocomplete="name"
               required
-              aria-describedby="name-error">
-            <p id="name-error"
-               class="error-message" hidden></p>
+              aria-describedby="full-name-error">
+
+            <p id="full-name-error"
+               class="error-message"
+               role="alert"
+               hidden></p>
           </div>
 
           <div class="form-group">
@@ -105,8 +141,11 @@
               autocomplete="email"
               required
               aria-describedby="email-error">
+
             <p id="email-error"
-               class="error-message" hidden></p>
+               class="error-message"
+               role="alert"
+               hidden></p>
           </div>
         </fieldset>
 
@@ -117,17 +156,21 @@
             <label for="subject">
               Subject (required)
             </label>
-            <select id="subject"
-                    name="subject"
-                    required
-                    aria-describedby="subject-error">
+            <select
+              id="subject"
+              name="subject"
+              required
+              aria-describedby="subject-error">
               <option value="">Select a subject</option>
               <option value="project">Project Question</option>
               <option value="school">School</option>
               <option value="other">Other</option>
             </select>
+
             <p id="subject-error"
-               class="error-message" hidden></p>
+               class="error-message"
+               role="alert"
+               hidden></p>
           </div>
 
           <div class="form-group">
@@ -140,8 +183,11 @@
               rows="5"
               required
               aria-describedby="message-error"></textarea>
+
             <p id="message-error"
-               class="error-message" hidden></p>
+               class="error-message"
+               role="alert"
+               hidden></p>
           </div>
         </fieldset>
 
@@ -155,89 +201,30 @@
            aria-live="polite"></p>
       </form>
     </section>
+
+    <section id="github-section"
+             aria-labelledby="github-title">
+      <h2 id="github-title">My GitHub Activity</h2>
+
+      <p>
+        Click the button to load information
+        from my public GitHub profile.
+      </p>
+
+      <button type="button"
+              id="github-button"
+              class="button">
+        Load My GitHub Profile
+      </button>
+
+      <div id="github-result"
+           role="status"
+           aria-live="polite"></div>
+    </section>
   </main>
 
   <footer>
     <p>Personal Portfolio | 2026</p>
   </footer>
-
-  <script>
-    const form = document.getElementById("contact-form");
-    const status = document.getElementById("form-status");
-
-    const fields = [
-      document.getElementById("full-name"),
-      document.getElementById("email"),
-      document.getElementById("subject"),
-      document.getElementById("message")
-    ];
-
-    function validateField(field) {
-      const error = document.getElementById(
-        field.id + "-error"
-      );
-
-      let message = "";
-
-      if (!field.value.trim()) {
-        message = "This field is required.";
-      } else if (
-        field.type === "email" &&
-        !field.validity.valid
-      ) {
-        message = "Enter a valid email address.";
-      }
-
-      error.textContent = message;
-      error.hidden = !message;
-
-      if (message) {
-        field.setAttribute("aria-invalid", "true");
-      } else {
-        field.removeAttribute("aria-invalid");
-      }
-
-      return !message;
-    }
-
-    fields.forEach(function(field) {
-      field.addEventListener("input", function() {
-        if (field.hasAttribute("aria-invalid")) {
-          validateField(field);
-        }
-      });
-
-      field.addEventListener("change", function() {
-        if (field.hasAttribute("aria-invalid")) {
-          validateField(field);
-        }
-      });
-    });
-
-    form.addEventListener("submit", function(event) {
-      event.preventDefault();
-
-      status.textContent = "";
-      let firstInvalid = null;
-
-      fields.forEach(function(field) {
-        if (!validateField(field) && !firstInvalid) {
-          firstInvalid = field;
-        }
-      });
-
-      if (firstInvalid) {
-        status.textContent =
-          "Please correct the highlighted fields.";
-        firstInvalid.focus();
-        return;
-      }
-
-      status.textContent =
-        "Your information looks good. " +
-        "This is a demonstration form, " +
-        "so no message has been sent.";
-    });
-  </script>
 </body>
 </html>

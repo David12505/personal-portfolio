@@ -1,13 +1,10 @@
 
 /* =========================================
    PERSONAL PORTFOLIO - COMPLETE CSS
-   Responsive Design + Accessibility
-   + JavaScript Interactivity
+   Milestone 1, 2, and 3
 ========================================= */
 
-/* =========================================
-   1. COLORS AND GENERAL SETTINGS
-========================================= */
+/* Colors and General Settings */
 
 :root {
   --navy: #17324d;
@@ -20,7 +17,6 @@
   --error: #a51c30;
 }
 
-/* Universal Selector */
 * {
   box-sizing: border-box;
 }
@@ -40,9 +36,8 @@ body {
 }
 
 /* Typography */
-h1,
-h2,
-h3 {
+
+h1, h2, h3 {
   font-family: "Poppins", Arial, sans-serif;
   line-height: 1.3;
 }
@@ -74,15 +69,14 @@ img {
   height: auto;
 }
 
-/* Keyboard Focus */
+/* Keyboard Accessibility */
+
 :focus-visible {
   outline: 3px solid #b35300;
   outline-offset: 3px;
 }
 
-/* =========================================
-   2. SKIP NAVIGATION LINK
-========================================= */
+/* Skip Navigation */
 
 .skip-link {
   position: absolute;
@@ -90,7 +84,7 @@ img {
   left: 16px;
   z-index: 100;
   padding: 12px 16px;
-  background-color: var(--white);
+  background: var(--white);
   color: var(--navy);
 }
 
@@ -98,9 +92,7 @@ img {
   top: 8px;
 }
 
-/* =========================================
-   3. HEADER AND NAVIGATION
-========================================= */
+/* Header and Navigation */
 
 header {
   background-color: var(--navy);
@@ -119,7 +111,7 @@ nav {
 }
 
 .logo {
-  font-family: "Poppins", Arial, sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 22px;
   font-weight: 700;
 }
@@ -150,9 +142,7 @@ nav a:focus-visible {
   outline-color: #f7bf4f;
 }
 
-/* =========================================
-   4. MAIN CONTENT LAYOUT
-========================================= */
+/* Main Layout */
 
 .container {
   width: 100%;
@@ -177,16 +167,14 @@ nav a:focus-visible {
   margin: 16px auto 24px;
 }
 
-/* =========================================
-   5. BUTTON STYLING
-========================================= */
+/* Buttons */
 
 .button {
   display: inline-block;
   background-color: var(--teal);
   color: var(--white);
   padding: 16px 24px;
-  border: 0;
+  border: none;
   border-radius: 8px;
   font: inherit;
   font-weight: 700;
@@ -204,10 +192,12 @@ nav a:focus-visible {
   outline-offset: 3px;
 }
 
-/* =========================================
-   6. PROJECT GRID AND CARDS
-   Gestalt: Similarity and Proximity
-========================================= */
+.button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+/* Project Grid */
 
 .project-grid {
   display: grid;
@@ -218,10 +208,10 @@ nav a:focus-visible {
 
 .card {
   min-width: 0;
-  padding: 24px;
   background-color: var(--white);
   border: 1px solid var(--border);
   border-radius: 8px;
+  padding: 24px;
   overflow-wrap: anywhere;
 }
 
@@ -231,12 +221,11 @@ nav a:focus-visible {
   color: var(--navy);
 }
 
-/* =========================================
-   7. ABOUT AND CONTACT SECTIONS
-========================================= */
+/* About and Contact */
 
 #about-me,
-#contact {
+#contact,
+#github-section {
   background-color: var(--white);
   border-radius: 8px;
   padding: 32px;
@@ -247,26 +236,24 @@ nav a:focus-visible {
   border-left: 8px solid var(--teal);
 }
 
-/* =========================================
-   8. ACCESSIBLE CONTACT FORM
-========================================= */
+/* Contact Form */
 
 form {
   margin-top: 24px;
 }
 
 fieldset {
+  min-width: 0;
   border: 1px solid var(--border);
   border-radius: 8px;
   padding: 24px;
   margin: 0 0 24px;
-  min-width: 0;
 }
 
 legend {
   padding: 0 8px;
-  font-weight: 700;
   color: var(--navy);
+  font-weight: 700;
 }
 
 .form-group {
@@ -319,13 +306,11 @@ textarea:focus-visible {
 }
 
 .form-status {
-  font-weight: 600;
   margin-top: 16px;
+  font-weight: 600;
 }
 
-/* =========================================
-   9. JAVASCRIPT INTERACTIVITY SECTION
-========================================= */
+/* JavaScript Interactive Section */
 
 #interactive-section {
   margin-top: 32px;
@@ -341,7 +326,6 @@ textarea:focus-visible {
   color: var(--navy);
 }
 
-/* Input Fields */
 .interactive-card input {
   width: 100%;
   max-width: 400px;
@@ -352,9 +336,7 @@ textarea:focus-visible {
   font-size: 16px;
 }
 
-/* =========================================
-   10. LIVE COLOR PREVIEW
-========================================= */
+/* Color Preview */
 
 #color-preview {
   margin-top: 16px;
@@ -365,7 +347,6 @@ textarea:focus-visible {
   color: var(--navy);
   font-weight: 700;
   text-align: center;
-
   transition:
     border-color 0.2s ease,
     border-width 0.2s ease;
@@ -375,9 +356,7 @@ textarea:focus-visible {
   border-style: solid;
 }
 
-/* =========================================
-   11. DYNAMIC GOAL LIST
-========================================= */
+/* Dynamic Goals */
 
 #goal-list {
   padding-left: 24px;
@@ -395,9 +374,9 @@ textarea:focus-visible {
   padding: 8px 16px;
   border: none;
   border-radius: 8px;
-  cursor: pointer;
   margin-left: 16px;
   font: inherit;
+  cursor: pointer;
 }
 
 .remove-button:hover {
@@ -413,9 +392,27 @@ textarea:focus-visible {
   font-weight: 600;
 }
 
-/* =========================================
-   12. FOOTER
-========================================= */
+/* GitHub API Feature */
+
+#github-result {
+  margin-top: 24px;
+  overflow-wrap: anywhere;
+}
+
+#github-result h3 {
+  color: var(--navy);
+}
+
+#github-result p {
+  margin-bottom: 8px;
+}
+
+#github-result a {
+  display: inline-block;
+  margin-top: 8px;
+}
+
+/* Footer */
 
 footer {
   background-color: var(--navy);
@@ -429,13 +426,9 @@ footer p {
   margin: 0;
 }
 
-/* =========================================
-   13. TABLET RESPONSIVENESS
-   900px and Below
-========================================= */
+/* Tablet */
 
 @media (max-width: 900px) {
-
   .project-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -453,20 +446,15 @@ footer p {
   }
 }
 
-/* =========================================
-   14. MOBILE RESPONSIVENESS
-   480px and Below
-========================================= */
+/* Mobile */
 
 @media (max-width: 480px) {
-
   header {
     padding: 16px;
   }
 
   nav {
     flex-direction: column;
-    align-items: center;
     text-align: center;
   }
 
@@ -506,7 +494,8 @@ footer p {
   }
 
   #about-me,
-  #contact {
+  #contact,
+  #github-section {
     padding: 24px 16px;
   }
 
@@ -532,12 +521,9 @@ footer p {
   }
 }
 
-/* =========================================
-   15. REDUCED MOTION ACCESSIBILITY
-========================================= */
+/* Reduced Motion Accessibility */
 
 @media (prefers-reduced-motion: reduce) {
-
   html {
     scroll-behavior: auto;
   }
